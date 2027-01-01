@@ -223,7 +223,7 @@ dd{margin:0;font-size:20px;color:var(--accent);font-variant-numeric:tabular-nums
 </div>
 <script src="lib/three.min.js"></script>
 <script src="lib/GLTFLoader.js"></script>
-<script src="lib/peerjs.min.js"></script>
+<script src="lib/net.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),UP=new THREE.Vector3(0,1,0);
 let R;
@@ -1132,8 +1132,8 @@ function friendsRoom(n=1){
  const fail=why=>{if(over||net.peer!==p||net.players.length)return;over=true;clearTimeout(timer);
   if(n<3&&why!=='browser-incompatible'){dropPeer();lobby();msay(`Trying again… (${why})`);setTimeout(()=>{if(turn===net.try)friendsRoom(n+1)},2000);return}
   const wv=(navigator.userAgent.match(/Chrome\/(\d+)/)||[])[1]||'?';
-  lost(`Could not create a code. Send a photo of this message. Reason: ${why} · WebView ${wv} · v4.6`)};
- try{p=newPeer(ROOM+'f-'+code)}catch(e){msay(`Could not create a code. Send a photo of this message. Reason: ${e.message} · v4.6`);return}
+  lost(`Could not create a code. Send a photo of this message. Reason: ${why} · WebView ${wv} · v4.7`)};
+ try{p=newPeer(ROOM+'f-'+code)}catch(e){msay(`Could not create a code. Send a photo of this message. Reason: ${e.message} · v4.7`);return}
  lobby();
  p.on('open',()=>{if(net.peer===p&&turn===net.try){over=true;clearTimeout(timer);$('mpCode').textContent=code;$('mpCopy').textContent='Copy';serve(p)}});
  p.on('error',e=>fail(e.type||'error'));
